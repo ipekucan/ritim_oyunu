@@ -1,5 +1,5 @@
 name: ritim_oyunu
-description: "A new Flutter project."
+description: "Çocuklar için eğlenceli ritim oyunu"
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -10,10 +10,12 @@ dependencies:
   flutter:
     sdk: flutter
 
-  # Paketler tam olarak hizalandı (Soldan 2 boşluk)
   audioplayers: ^5.2.1
   provider: ^6.1.1
   cupertino_icons: ^1.0.8
+  confetti: ^0.7.0
+  google_fonts: ^6.1.0
+  shared_preferences: ^2.2.2
 
 dev_dependencies:
   flutter_test:
@@ -23,6 +25,5 @@ dev_dependencies:
 flutter:
   uses-material-design: true
 
-  # Assets tanımlaması (Soldan 2 boşluk içeride)
   assets:
     - assets/sounds/

@@ -1,15 +1,22 @@
-// lib/main.dart
-
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart'; // Provider paketini içeri aktar
+import 'package:flutter/services.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import 'screens/game_screen.dart';
 import 'providers/game_provider.dart';
 
 void main() {
-  // ChangeNotifierProvider ile GameProvider'ı uygulamanın ağacına ekliyoruz.
+  WidgetsFlutterBinding.ensureInitialized();
+  // Tam ekran modu - çocuklar için daha immersive
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+  // Sadece dikey mod
+  SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+  ]);
+
   runApp(
     ChangeNotifierProvider(
-      create: (context) => GameProvider(), // GameProvider'ı oluştur ve yönet
+      create: (context) => GameProvider(),
       child: const RhythmMentorApp(),
     ),
   );
@@ -21,12 +28,19 @@ class RhythmMentorApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Ritim Tekrarlama',
-      debugShowCheckedModeBanner: false, 
+      title: 'Ritim Oyunu',
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        primarySwatch: Colors.deepPurple,
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF6C63FF),
+          brightness: Brightness.light,
+        ),
+        textTheme: GoogleFonts.balooBhai2TextTheme(
+          Theme.of(context).textTheme,
+        ),
       ),
-      home: const GameScreen(), 
+      home: const GameScreen(),
     );
   }
 }
